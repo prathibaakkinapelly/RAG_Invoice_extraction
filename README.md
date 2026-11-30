@@ -1,126 +1,195 @@
-# 📄 RAG Invoice Extraction System
 
-A Python-based invoice processing system that extracts structured information from PDF invoices using:
+# 🏥 Healthcare Document Q&A Assistant using RAG
 
-- 🔍 PDF Text Extraction
+A Python-based healthcare document question-answering system that retrieves relevant information from healthcare documents using:
+
+- 📄 PDF Document Processing
 - 🧠 Retrieval-Augmented Generation (RAG)
-- 📦 FAISS Vector Database
-- 🤖 Local LLM (Phi-2)
-- 📊 Regex-based Structured Extraction
+- 🔍 Semantic Search and Embeddings
+- 📦 ChromaDB Vector Database
+- 🤖 Large Language Models (LLMs)
+- 💬 Prompt Engineering
 
 ---
 
 ## 🚀 Project Overview
 
-This project demonstrates how to build an intelligent invoice extraction system using modern AI techniques.
+This project demonstrates how to build an intelligent document question-answering system using modern AI techniques.
+
+It allows users to upload healthcare-related documents and ask questions in natural language. The system retrieves relevant information from the documents and generates context-aware answers using an LLM.
 
 It supports:
 
-✔ Extracting invoice text from PDF  
-✔ Creating embeddings using Sentence Transformers  
-✔ Storing vectors using FAISS  
-✔ Querying invoice using RAG  
-✔ Extracting structured invoice data (JSON format)  
-✔ Fast and deterministic extraction using Regex  
+- 📄 Extracting text from healthcare PDF documents
+- ✂️ Splitting documents into smaller text chunks
+- 🧠 Creating embeddings for semantic search
+- 📦 Storing document embeddings using ChromaDB
+- 🔍 Retrieving relevant document context using RAG
+- 🤖 Generating answers using Large Language Models
+- 💬 Answering user queries based on uploaded documents
 
 ---
 
-## 🏗️ Project Architecture
+## 🛠️ Technology Stack
 
-Invoice PDF
-↓
-PDF Text Extraction (PyPDFLoader)
-↓
-Text Chunking
-↓
-Embeddings (all-MiniLM-L6-v2)
-↓
-FAISS Vector Store
-↓
-Retriever
-↓
-Local LLM (Phi-2)
-↓
-Answer / Structured JSON Output
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| LangChain | RAG workflow integration |
+| ChromaDB | Vector database |
+| LLM | Context-aware answer generation |
+| Embedding Model | Semantic representation of text |
+| Streamlit | User interface |
 
+---
+
+## ⚙️ How It Works
+
+1. Upload a healthcare document.
+2. Extract text from the document.
+3. Split the extracted text into smaller chunks.
+4. Generate embeddings for each chunk.
+5. Store embeddings in ChromaDB.
+6. Convert the user's question into an embedding.
+7. Retrieve relevant document chunks using semantic similarity.
+8. Pass the retrieved context and question to the LLM.
+9. Generate and display a context-grounded answer.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+Healthcare PDF Document
+          |
+          v
+    Text Extraction
+          |
+          v
+      Text Chunking
+          |
+          v
+   Embedding Generation
+          |
+          v
+   ChromaDB Vector Store
+          |
+          v
+     User Question
+          |
+          v
+   Semantic Retrieval
+          |
+          v
+ Relevant Document Context
+          |
+          v
+          LLM
+          |
+          v
+ Context-Grounded Answer
+```
 
 ---
 
 ## 📂 Project Structure
 
-RAG_Invoice_extraction/
+```text
+Healthcare-Document-QA/
 │
-├── extract_text.py # Extract text from invoice PDF
-├── build_vector_db.py # Create FAISS vector index
-├── query_invoice.py # Query invoice using RAG
-├── extract_invoice_regex.py # Structured extraction using regex
-├── extract_invoice_json.py # LLM-based JSON extraction
+├── app.py
 ├── requirements.txt
+├── .env
 ├── README.md
-
-
-
----
-
-## 🛠️ Technologies Used
-
-- Python 3.12
-- LangChain
-- FAISS
-- Sentence Transformers
-- Hugging Face Transformers
-- PyPDF
-- Regex
+│
+├── documents/
+│   └── sample_healthcare.pdf
+│
+└── chroma_db/
+```
 
 ---
 
-## ⚙️ Installation
+## 💻 Installation and Setup
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/RAG_Invoice_extraction.git
-cd RAG_Invoice_extraction
+git clone <your-repository-url>
+cd Healthcare-Document-QA
+```
 
+### 2. Create a Virtual Environment
 
+```bash
 python -m venv venv
+```
+
+Activate the environment.
+
+**Windows:**
+
+```bash
 venv\Scripts\activate
+```
 
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
+### 4. Configure Environment Variables
 
-📌 Usage
-1️⃣ Extract Text from Invoice
-python extract_text.py
+Create a `.env` file and configure the required LLM or embedding model settings.
 
-2️⃣ Build Vector Database
-python build_vector_db.py
+```env
+LLM_API_KEY=your_api_key_here
+```
 
-3️⃣ Query Invoice using RAG
-python query_invoice.py
+Do not upload API keys or confidential documents to GitHub.
 
-4️⃣ Extract Structured Data (Recommended)
-python extract_invoice_regex.py
+### 5. Run the Application
 
-📊 Sample Extracted Output
-{
-  "vendor_name": "Bioplex",
-  "invoice_number": "BPXINV-00550",
-  "invoice_date": "23.05.2021",
-  "subtotal": 5964.50,
-  "sales_tax": 596.45,
-  "shipping_and_handling": 50.00,
-  "total_due": 6610.95
-}
+```bash
+streamlit run app.py
+```
 
-🎯 Key Learnings
+---
 
-Implemented Retrieval-Augmented Generation (RAG)
+## 📊 Project Outcomes
 
-Understood embedding models and vector databases
+- Enables natural-language querying of healthcare documents.
+- Automates retrieval of relevant information from lengthy documents.
+- Uses semantic search to identify contextually relevant passages.
+- Generates document-grounded answers using an LLM.
+- Reduces the need for manual document searching.
 
-Handled real-world dependency and API issues
+---
 
-Compared LLM-based vs deterministic extraction
+## 🔮 Future Enhancements
 
-Optimized structured document parsing
+- Support for multiple document formats.
+- Display source document references with answers.
+- Improve retrieval using reranking techniques.
+- Add response evaluation and retrieval accuracy metrics.
+- Implement secure document management and access controls.
+
+---
+
+## 👩‍💻 Author
+
+**Akkinapelly Prathibha**
+
+- LinkedIn: [Profile](https://linkedin.com/in/prathibaakkinapelly/)
+- GitHub: [GitHub Profile](https://github.com/)
+
+---
+
+> ⚠️ **Disclaimer:** This project is intended for educational purposes only. It does not provide medical diagnosis or treatment recommendations. Always consult qualified healthcare professionals for medical advice.
